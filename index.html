@@ -9,7 +9,7 @@
   * { box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI',sans-serif; }
   body { background:var(--bg); color:var(--d); padding-bottom:40px; }
   header { background:linear-gradient(135deg,#FF6B6B,#FF8E53); color:#fff; padding:15px 20px; display:flex; justify-content:space-between; align-items:center; box-shadow:0 4px 10px rgba(0,0,0,0.1); position:sticky; top:0; z-index:100; }
-  header h1 { font-size:1.2rem; display:flex; align-items:center; gap:8px; }
+  header h1 { font-size:1.2rem; display:flex; align-items:center; gap:8px; cursor:pointer; }
   .btn { border:none; border-radius:25px; padding:10px 18px; font-weight:bold; cursor:pointer; font-size:0.95rem; transition:0.2s; }
   .btn:active { transform:scale(0.95); }
   .btn-admin { background:rgba(255,255,255,0.25); color:#fff; border:1px solid #fff; padding:6px 14px; font-size:0.85rem; }
@@ -44,12 +44,11 @@
 <body>
 
 <header>
-  <h1 onclick="goHome()" style="cursor:pointer;">🎒 Smart Kids Learning</h1>
+  <h1 onclick="goHome()">🎒 Smart Kids Learning</h1>
   <button class="btn btn-admin" onclick="openAdmin()">⚙️ Admin</button>
 </header>
 
 <div class="container">
-  <!-- HOME VIEW -->
   <div id="view-home">
     <div class="banner">
       <h2>बच्चों की पाठशाला 👋</h2>
@@ -71,14 +70,12 @@
     <div class="grid-2" id="subjects-list"></div>
   </div>
 
-  <!-- TOPICS VIEW -->
   <div id="view-topics" class="hidden">
     <button class="btn btn-back" onclick="goHome()">⬅ वापस होम पर जाएं</button>
     <h2 id="topic-sub-title" style="margin-bottom:15px;"></h2>
     <div id="topics-list"></div>
   </div>
 
-  <!-- THEORY VIEW -->
   <div id="view-theory" class="hidden">
     <button class="btn btn-back" onclick="backToTopics()">⬅ विषयों पर वापस जाएं</button>
     <div class="slide-box">
@@ -94,7 +91,6 @@
     </div>
   </div>
 
-  <!-- PRACTICE / MCQ VIEW -->
   <div id="view-quiz" class="hidden">
     <button class="btn btn-back" onclick="backToTopics()">⬅ बाहर निकलें</button>
     <div class="slide-box" style="text-align:left;">
@@ -106,7 +102,6 @@
     </div>
   </div>
 
-  <!-- RESULT VIEW -->
   <div id="view-result" class="hidden">
     <div class="slide-box">
       <div style="font-size:4rem;">🎉</div>
@@ -116,14 +111,12 @@
     </div>
   </div>
 
-  <!-- PROGRESS VIEW -->
   <div id="view-progress" class="hidden">
     <button class="btn btn-back" onclick="goHome()">⬅ वापस होम पर जाएं</button>
     <h2 style="margin-bottom:15px;">🏆 मेरी प्रगति (Progress)</h2>
     <div id="progress-list"></div>
   </div>
 
-  <!-- ADMIN VIEW -->
   <div id="view-admin" class="hidden">
     <button class="btn btn-back" onclick="goHome()">⬅ ऐप पर वापस जाएं</button>
     <h2 style="margin-bottom:15px;">⚙️ एडमिन पैनल (Admin Panel)</h2>
@@ -192,4 +185,6 @@ const DEFAULT_DATA = {
       ]
     },
     {
-
+      id: 't2', subId: 's2', name: 'गिनती और जोड़',
+      slides: [
+        { title: '1 से 5 तक गिनती', emoji: '🖐️', text: 'हमारे एक हाथ में 5 उंगलियां होती हैं: 1, 2, 3, 4, 5.' },
